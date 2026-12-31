@@ -8,36 +8,50 @@ docs and firmware listed for it.
 > selected at build time and may change with availability; every substitution is held to the
 > ratings stated here.
 
-**Status:** draft, 2026-12-30. Items marked **OPEN** are not confirmed yet.
+**Status:** draft, 2026-12-31. Items marked **OPEN** are not confirmed yet.
+
+## Revisions at a glance
+
+| Revision | Boards | Notes |
+|---|---|---|
+| V1 | Mini only | First Mini order |
+| V1a | Mini, Backbone, Flex | First order with all three boards (July 2026) |
+| V1b | Mini, Backbone, Flex | Adds DMX, fuse/voltage monitoring; Backbone adds STEMMA QT and moves output 1 off GPIO0 |
 
 ## How to tell which revision you have
 
-| Revision | How to tell |
-|---|---|
-| V1 | **OPEN** (unconfirmed): Backbone boards seen with "Prototype-V1", Mini with "Beta-V1.0", Flex with "Node Flex V1" or "Prototype-V0.1a". Which builds count as V1 vs V1a isn't settled |
-| V1a | Backbone: "Model: Node Backbone / Version: V1a". Flex / Mini: **OPEN**. No DMX jack |
-| V1b | Front silkscreen reads "Model: Backbone", "Model: Node Mini" or "Model: Node Flex", then "Version: V1b". All V1b boards have an RJ45-style DMX jack |
+**The V1 and V1a silkscreens don't say "V1" or "V1a".** Use this table, not the version text on
+the board:
+
+| Board | Silkscreen reads | Revision | Other tells |
+|---|---|---|---|
+| Mini | "Beta-V1.0" | V1 or V1a | No DMX jack. V1 has a lower-rated input clamp (22 V standoff vs 36 V on V1a) |
+| Mini | "Model: Node Mini / Version: V1b" | V1b | RJ45-style DMX jack |
+| Backbone | "Prototype-V1" | V1a | No DMX jack. 16-pin side header labeled N/C x5, then GPIO38-48 |
+| Backbone | "Model: Backbone / Version: V1b" | V1b | RJ45-style DMX jack, STEMMA QT port |
+| Flex | "Prototype-V0.1a" | V1a | No DMX jack |
+| Flex | "Model: Node Flex / Version: V1b" | V1b | RJ45-style DMX jack |
 
 ---
 
 ## NODE Backbone
 
-| | V1 | V1a | V1b |
-|---|---|---|---|
-| Output 1 data pin | GPIO0 | GPIO0 | GPIO21 |
-| Outputs 1-8 (in order) | 17, 16, 18, 15, 3, 2, 1, 0 | 17, 16, 18, 15, 3, 2, 1, 0 | 21, 17, 16, 18, 15, 3, 2, 1 |
-| GPIO 38 / 39 | Free on the 16-pin header | Free on the 16-pin header | STEMMA QT (SDA 38 / SCL 39) |
-| GPIO 40 / 41 | Free on the 16-pin header | Free on the 16-pin header | Free, on the 8-pin header J1 (with GPIO 0, 43, 44, 3.3 V, GND) |
-| Other free GPIO | 33-37, 42, 45-48 on the 16-pin header | 42, 45-48 on the 16-pin header (33-37 not connected) | 0, 43, 44 on J1 (above) |
-| Fuse / voltage monitoring | None | None (per-channel fuse LEDs only) | Onboard ADC + I/O expander (SDA 48 / SCL 47): input voltage, 5 V rail, 8 fuse inputs |
-| DMX / RS-485 | None | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN 46 / TX 45 / RX 42 |
-| Fuse type | Mini blade | Mini blade | Standard blade |
+| | V1a | V1b |
+|---|---|---|
+| Output 1 data pin | GPIO0 | GPIO21 |
+| Outputs 1-8 (in order) | 17, 16, 18, 15, 3, 2, 1, 0 | 21, 17, 16, 18, 15, 3, 2, 1 |
+| GPIO 38 / 39 | Free on the 16-pin header | STEMMA QT (SDA 38 / SCL 39) |
+| GPIO 40 / 41 | Free on the 16-pin header | Free, on the 8-pin header J1 (with GPIO 0, 43, 44, 3.3 V, GND) |
+| Other free GPIO | 42, 45-48 on the 16-pin header | 0, 43, 44 on J1 (above) |
+| Fuse / voltage monitoring | None (per-channel fuse LEDs only) | Onboard ADC + I/O expander (SDA 48 / SCL 47): input voltage, 5 V rail, 8 fuse inputs |
+| DMX / RS-485 | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN 46 / TX 45 / RX 42 |
+| Fuse type | Mini blade | Standard blade |
 
 **Firmware** ([wled-custom-builds](https://github.com/johnvoipguy/wled-custom-builds), target `waveshare-esp32s3-eth`):
 
 | Revision | Build |
 |---|---|
-| V1 / V1a | Base build (output 1 on GPIO0). V1 and V1a use the same output pins |
+| V1a | Base build (output 1 on GPIO0) |
 | V1b | `NODE-BACKBONE-V1B` build (output 1 on GPIO21). DMX output: `NODE-BACKBONE-V1B-DMX-STOCK` or `-DMX-BG` (in testing) |
 
 The V1a and V1b builds have different release names, so WLED's OTA check refuses to flash one onto
@@ -52,19 +66,20 @@ builds is not settled yet.
 
 | | V1 | V1a | V1b |
 |---|---|---|---|
-| Outputs 1-8 | **OPEN** | GPIO 1-8 | GPIO 1-8 |
-| Fuse / voltage monitoring | **OPEN** | None (per-channel LEDs only) | Onboard ADC + I/O expander on their own I²C header, enabled by jumpers J2 (fuse status) / J3 (voltage) |
-| DMX / RS-485 | **OPEN** | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. The XIAO has no spare GPIO, so DMX shares GPIO 7 / 8 and is enabled by jumper |
-| Fuse type | **OPEN** | Mini blade | Standard blade |
+| Outputs 1-8 | GPIO 1-8 | GPIO 1-8 | GPIO 1-8 |
+| Input clamp | 22 V standoff | 36 V standoff | **OPEN** |
+| Fuse / voltage monitoring | None | None | Onboard ADC + I/O expander on their own I²C header, enabled by jumpers J2 (fuse status) / J3 (voltage) |
+| DMX / RS-485 | None | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. The XIAO has no spare GPIO, so DMX shares GPIO 7 / 8 and is enabled by jumper |
+| Fuse type | Mini blade | Mini blade | Standard blade |
 
 ## NODE Flex
 
-| | V1 | V1a | V1b |
-|---|---|---|---|
-| Outputs 1-8 | Jumper-mapped from your DevKit | Jumper-mapped from your DevKit | Jumper-mapped from your DevKit |
-| Fuse / voltage monitoring | None | None (per-channel LEDs only) | Onboard ADC + I/O expander, wired by jumper to your DevKit (needs 3.3 V jumpered) |
-| DMX / RS-485 | None | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN / TX / RX on a header, jumpered to your DevKit (needs 3.3 V jumpered) |
-| Fuse type | Mini blade | Mini blade | Standard blade |
+| | V1a | V1b |
+|---|---|---|
+| Outputs 1-8 | Jumper-mapped from your DevKit | Jumper-mapped from your DevKit |
+| Fuse / voltage monitoring | None | Onboard ADC + I/O expander, wired by jumper to your DevKit (needs 3.3 V jumpered) |
+| DMX / RS-485 | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN / TX / RX on a header, jumpered to your DevKit (needs 3.3 V jumpered) |
+| Fuse type | Mini blade | Standard blade |
 
 Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit.
 
@@ -84,5 +99,6 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 
 ## Open questions
 
-1. Which builds count as V1 and which as V1a (all three boards), and was there a Mini V1a?
-2. What does the Flex V1a silkscreen say? (The stored V1a files mix a V1a schematic with V1b silkscreen.)
+1. Is the July 2026 three-board order definitely V1a, and the earlier Mini-only order V1?
+2. Mini V1 and V1a both say "Beta-V1.0". Is there a simpler tell for owners than the input clamp rating?
+3. Mini V1b input clamp rating.
