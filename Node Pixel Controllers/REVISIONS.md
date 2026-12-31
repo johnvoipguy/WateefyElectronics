@@ -43,8 +43,9 @@ The V1a and V1b builds have different release names, so WLED's OTA check refuses
 the other. Don't override it unless you're sure of your board revision: the wrong build drives
 output 1 on the wrong pin.
 
-**OPEN:** Boards built for the December 2026 show use bare blade clips in place of molded fuse
-holders. Not yet confirmed whether these are still V1b or a new revision.
+A small V1b batch (December 2026) uses bare blade clips in place of molded fuse holders, because
+holders were out of stock. It is still V1b, with the same pins. The fuse holder style on later V1b
+builds is not settled yet.
 
 ## NODE Mini
 
@@ -84,5 +85,4 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 
 1. What does each revision's silkscreen say, so owners can identify their board?
 2. Is V1 the same as V1a pin-wise, or what changed between them?
-3. Are the December 2026 show Backbones (bare blade clips) still V1b or a new revision?
-4. Are GPIO 40 / 41 still free on Backbone V1b?
+3. Are GPIO 40 / 41 still free on Backbone V1b?
