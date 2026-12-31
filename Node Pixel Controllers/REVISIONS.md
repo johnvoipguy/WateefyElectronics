@@ -14,8 +14,8 @@ docs and firmware listed for it.
 
 | Revision | How to tell |
 |---|---|
-| V1 | Backbone: silkscreen reads "Version: Prototype-V1". Flex: "Version: Node Flex V1". Mini: **OPEN** |
-| V1a | Backbone: silkscreen reads "Model: Node Backbone / Version: V1a". Flex / Mini: **OPEN**. No DMX jack |
+| V1 | **OPEN** (unconfirmed): Backbone boards seen with "Prototype-V1", Mini with "Beta-V1.0", Flex with "Node Flex V1" or "Prototype-V0.1a". Which builds count as V1 vs V1a isn't settled |
+| V1a | Backbone: "Model: Node Backbone / Version: V1a". Flex / Mini: **OPEN**. No DMX jack |
 | V1b | Front silkscreen reads "Model: Backbone", "Model: Node Mini" or "Model: Node Flex", then "Version: V1b". All V1b boards have an RJ45-style DMX jack |
 
 ---
@@ -31,7 +31,7 @@ docs and firmware listed for it.
 | Other free GPIO | 33-37, 42, 45-48 on the 16-pin header | 42, 45-48 on the 16-pin header (33-37 not connected) | 0, 43, 44 on J1 (above) |
 | Fuse / voltage monitoring | None | None (per-channel fuse LEDs only) | Onboard ADC + I/O expander (SDA 48 / SCL 47): input voltage, 5 V rail, 8 fuse inputs |
 | DMX / RS-485 | None | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN 46 / TX 45 / RX 42 |
-| Fuse type | Resettable polyfuses | Mini blade | Standard blade |
+| Fuse type | Mini blade | Mini blade | Standard blade |
 
 **Firmware** ([wled-custom-builds](https://github.com/johnvoipguy/wled-custom-builds), target `waveshare-esp32s3-eth`):
 
@@ -84,5 +84,5 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 
 ## Open questions
 
-1. Which Mini project was V1, and was there a Mini V1a?
+1. Which builds count as V1 and which as V1a (all three boards), and was there a Mini V1a?
 2. What does the Flex V1a silkscreen say? (The stored V1a files mix a V1a schematic with V1b silkscreen.)
