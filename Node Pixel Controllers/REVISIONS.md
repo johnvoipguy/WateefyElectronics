@@ -67,7 +67,7 @@ builds is not settled yet.
 | | V1 | V1a | V1b |
 |---|---|---|---|
 | Outputs 1-8 | GPIO 1-8 | GPIO 1-8 | GPIO 1-8 |
-| Input clamp | 22 V standoff | 36 V standoff | **OPEN** |
+| Input clamp | 22 V standoff | 36 V standoff | 48 V standoff |
 | Fuse / voltage monitoring | None | None | Onboard ADC + I/O expander on their own I²C header, enabled by jumpers J2 (fuse status) / J3 (voltage) |
 | DMX / RS-485 | None | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. The XIAO has no spare GPIO, so DMX shares GPIO 7 / 8 and is enabled by jumper |
 | Fuse type | Mini blade | Mini blade | Standard blade |
@@ -101,4 +101,3 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 
 1. Is the July 2026 three-board order definitely V1a, and the earlier Mini-only order V1?
 2. Mini V1 and V1a both say "Beta-V1.0". Is there a simpler tell for owners than the input clamp rating?
-3. Mini V1b input clamp rating.
