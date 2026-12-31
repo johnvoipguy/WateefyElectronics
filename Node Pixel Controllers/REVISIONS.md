@@ -16,7 +16,7 @@ docs and firmware listed for it.
 |---|---|
 | V1 | **OPEN**: silkscreen marking not confirmed |
 | V1a | **OPEN**: silkscreen marking not confirmed. No RJ45 DMX jacks on the board |
-| V1b | **OPEN**: silkscreen marking not confirmed. RJ45-style DMX jack(s) on the board |
+| V1b | Backbone: front silkscreen reads "Model: Backbone / Version: V1b". Mini / Flex: **OPEN**. All V1b boards have an RJ45-style DMX jack |
 
 ---
 
@@ -26,10 +26,10 @@ docs and firmware listed for it.
 |---|---|---|---|
 | Output 1 data pin | **OPEN** | GPIO0 | GPIO21 |
 | Outputs 1-8 (in order) | **OPEN** | 17, 16, 18, 15, 3, 2, 1, 0 | 21, 17, 16, 18, 15, 3, 2, 1 |
-| GPIO 38 / 39 | **OPEN** | Free on headers | STEMMA QT (SCL 38 / SDA 39) |
-| GPIO 40 / 41 | **OPEN** | Free on headers | **OPEN** |
+| GPIO 38 / 39 | **OPEN** | Free on headers | STEMMA QT (SDA 38 / SCL 39) |
+| GPIO 40 / 41 | **OPEN** | Free on headers | Free, on the 8-pin header J1 (with GPIO 0, 43, 44, 3.3 V, GND) |
 | Fuse / voltage monitoring | **OPEN** | None (per-channel LEDs only) | Onboard ADC + I/O expander (SDA 48 / SCL 47): input voltage, 5 V rail, 8 fuse inputs |
-| DMX / RS-485 | **OPEN** | None | EN 46 / TX 45 / RX 42 |
+| DMX / RS-485 | **OPEN** | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN 46 / TX 45 / RX 42 |
 | Fuse type | **OPEN** | Mini blade | Standard blade |
 
 **Firmware** ([wled-custom-builds](https://github.com/johnvoipguy/wled-custom-builds), target `waveshare-esp32s3-eth`):
@@ -83,6 +83,5 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 
 ## Open questions
 
-1. What does each revision's silkscreen say, so owners can identify their board?
+1. What do the V1 and V1a silkscreens say (all boards), and the Mini / Flex V1b silkscreens, so owners can identify their board?
 2. Is V1 the same as V1a pin-wise, or what changed between them?
-3. Are GPIO 40 / 41 still free on Backbone V1b?
