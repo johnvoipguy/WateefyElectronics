@@ -43,7 +43,7 @@ the board:
 | GPIO 38 / 39 | Free on the 16-pin header | STEMMA QT (SDA 38 / SCL 39) |
 | GPIO 40 / 41 | Free on the 16-pin header | Free, on the 8-pin header J1 (with GPIO 0, 43, 44, 3.3 V, GND) |
 | Other free GPIO | 42, 45-48 on the 16-pin header | 0, 43, 44 on J1 (above) |
-| Fuse / voltage monitoring | None (per-channel fuse LEDs only) | Onboard ADC + I/O expander (SDA 48 / SCL 47): input voltage, 5 V rail, 8 fuse inputs |
+| Fuse / voltage monitoring | None (no fuse LEDs; per-channel data LEDs only) | Onboard ADC + I/O expander (SDA 48 / SCL 47): input voltage, 5 V rail, 8 fuse inputs |
 | DMX / RS-485 | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN 46 / TX 45 / RX 42 |
 | Fuse type | Mini blade | Standard blade |
 
