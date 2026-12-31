@@ -16,7 +16,7 @@ docs and firmware listed for it.
 |---|---|
 | V1 | **OPEN**: silkscreen marking not confirmed |
 | V1a | **OPEN**: silkscreen marking not confirmed. No RJ45 DMX jacks on the board |
-| V1b | Backbone: front silkscreen reads "Model: Backbone / Version: V1b". Mini / Flex: **OPEN**. All V1b boards have an RJ45-style DMX jack |
+| V1b | Front silkscreen reads "Model: Backbone", "Model: Node Mini" or "Model: Node Flex", then "Version: V1b". All V1b boards have an RJ45-style DMX jack |
 
 ---
 
@@ -53,7 +53,7 @@ builds is not settled yet.
 |---|---|---|---|
 | Outputs 1-8 | **OPEN** | GPIO 1-8 | GPIO 1-8 |
 | Fuse / voltage monitoring | **OPEN** | None (per-channel LEDs only) | Onboard ADC + I/O expander on their own I²C header, enabled by jumpers J2 (fuse status) / J3 (voltage) |
-| DMX / RS-485 | **OPEN** | None | 4 RJ45 ports, port 1 receive-capable, J4 enables DMX TX |
+| DMX / RS-485 | **OPEN** | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. The XIAO has no spare GPIO, so DMX shares GPIO 7 / 8 and is enabled by jumper |
 | Fuse type | **OPEN** | Mini blade | Standard blade |
 
 ## NODE Flex
@@ -62,7 +62,7 @@ builds is not settled yet.
 |---|---|---|---|
 | Outputs 1-8 | **OPEN** | Jumper-mapped from your DevKit | Jumper-mapped from your DevKit |
 | Fuse / voltage monitoring | **OPEN** | None (per-channel LEDs only) | Onboard ADC + I/O expander, wired by jumper to your DevKit (needs 3.3 V jumpered) |
-| DMX / RS-485 | **OPEN** | None | RJ45 DMX block, TX-only or RX/TX/EN (RDM), wired by jumper (needs 3.3 V jumpered) |
+| DMX / RS-485 | **OPEN** | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN / TX / RX on a header, jumpered to your DevKit (needs 3.3 V jumpered) |
 | Fuse type | **OPEN** | Mini blade | Standard blade |
 
 Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit.
@@ -83,5 +83,5 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 
 ## Open questions
 
-1. What do the V1 and V1a silkscreens say (all boards), and the Mini / Flex V1b silkscreens, so owners can identify their board?
+1. What do the V1 and V1a silkscreens say, so owners can identify their board?
 2. Is V1 the same as V1a pin-wise, or what changed between them?
