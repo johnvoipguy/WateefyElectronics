@@ -25,12 +25,38 @@ the board:
 
 | Board | Silkscreen reads | Revision | Other tells |
 |---|---|---|---|
-| Mini | "Beta-V1.0" | V1 or V1a | No DMX jack. V1 has a lower-rated input clamp (22 V standoff vs 36 V on V1a) |
+| Mini | "Beta-V1.0" | V1 or V1a | No DMX jack. V1a also reads "5-36VDC Input"; V1 has no input voltage on the silkscreen |
 | Mini | "Model: Node Mini / Version: V1b" | V1b | RJ45-style DMX jack |
 | Backbone | "Prototype-V1" | V1a | No DMX jack. 16-pin side header labeled N/C x5, then GPIO38-48 |
 | Backbone | "Model: Backbone / Version: V1b" | V1b | RJ45-style DMX jack, STEMMA QT port |
 | Flex | "Prototype-V0.1a" | V1a | No DMX jack |
 | Flex | "Model: Node Flex / Version: V1b" | V1b | RJ45-style DMX jack |
+
+---
+
+## Maximum input voltage
+
+**Read from the board files, not bench-tested.** The current datasheets and quick starts say
+5-48 VDC. That holds for V1b only. Earlier boards have lower-rated input parts, and a supply above
+their limit will make the input clamp conduct and blow the main fuse, or worse.
+
+| Board | V1 | V1a | V1b |
+|---|---|---|---|
+| Mini | **22 V** (12 V systems only) | **36 V** (silkscreen: "5-36VDC Input") | 48 V |
+| Backbone | n/a | **36 V** (silkscreen: "5-36VDC Input"), see note | 48 V |
+| Flex | n/a | **36 V** (silkscreen: "5-36VDC Input") | 48 V |
+
+What sets each limit:
+- **Mini V1:** input clamp with a 22 V standoff, logic regulator rated 36 V. A 24 V supply is
+  already above the clamp's standoff.
+- **V1a (all three):** input clamp with a 36 V standoff, bulk capacitors rated 50 V, pass FET
+  rated 60 V. Fine at 5, 12 and 24 V; not rated for 48 V.
+- **V1b (all three):** input clamp with a 48 V standoff, pass FET rated 80 V, capacitors rated 63 V
+  or more. Matches the 5-48 VDC in the current docs.
+
+**OPEN, Backbone V1a:** the board file's input clamp is labeled 36 V, but its stock number points
+to a 22 V part. If the 22 V part was fitted, Backbone V1a is a 12 V-only board like Mini V1.
+Until that's confirmed, run Backbone V1a at 12 V.
 
 ---
 
@@ -67,7 +93,6 @@ builds is not settled yet.
 | | V1 | V1a | V1b |
 |---|---|---|---|
 | Outputs 1-8 | GPIO 1-8 | GPIO 1-8 | GPIO 1-8 |
-| Input clamp | 22 V standoff | 36 V standoff | 48 V standoff |
 | Fuse / voltage monitoring | None | None | Onboard ADC + I/O expander on their own I²C header, enabled by jumpers J2 (fuse status) / J3 (voltage) |
 | DMX / RS-485 | None | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. The XIAO has no spare GPIO, so DMX shares GPIO 7 / 8 and is enabled by jumper |
 | Fuse type | Mini blade | Mini blade | Standard blade |
@@ -100,4 +125,4 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 ## Open questions
 
 1. Is the July 2026 three-board order definitely V1a, and the earlier Mini-only order V1?
-2. Mini V1 and V1a both say "Beta-V1.0". Is there a simpler tell for owners than the input clamp rating?
+2. Which input clamp is fitted on Backbone V1a: the 36 V part its label says, or the 22 V part its stock number points to?
