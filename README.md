@@ -6,6 +6,9 @@
 
 <p align="center"><strong>Hardware documentation, firmware images and release mirrors.</strong></p>
 
+<!-- Rev 1 · 2027-01-01 · store link -->
+<p align="center"><a href="https://shop.wateefy.com/">Wateefy Electronics store: NODE WLED pixel controllers</a></p>
+
 ---
 
 ## About
