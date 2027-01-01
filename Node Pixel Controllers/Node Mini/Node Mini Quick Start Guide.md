@@ -75,7 +75,10 @@ If all three are lit correctly (green Polarity, Fuse OK, 5V OK), your board is a
 | J3 | Enables ADC voltage monitoring |
 | J4 | Enables DMX TX |
 
-## Optional — DMX/RS-485 output
+## Optional — DMX/RS-485 output (BETA / IN TESTING)
+
+<!-- rev 2027-01-01 r1: V18 firmware + DMX BETA (by request) -->
+> **⚠️ DMX is BETA / IN TESTING, by request only.** The DMX hardware is on the board, but DMX firmware isn't in the public downloads yet. To try it, [open an issue](https://github.com/johnvoipguy/WateefyElectronics/issues) and ask.
 
 Node Mini includes a 4-port DMX output block, labeled near the RJ45-style jacks. If you're not using DMX, you can ignore this section entirely.
 

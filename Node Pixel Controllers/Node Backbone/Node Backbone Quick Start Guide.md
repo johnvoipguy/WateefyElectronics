@@ -70,6 +70,9 @@ With your pixel supply and Ethernet/PoE both connected, you should see:
 | **3.3V OK** | The module's logic rail is up — this only lights once Ethernet/PoE is connected and supplying power (see Step 3). |
  
 If all three are lit correctly (green Polarity, Fuse OK, 3.3V OK), your board is alive and ready to be configured over the network through your MCU firmware of choice (WLED, etc.).
+
+<!-- rev 2027-01-01 r1: V18 firmware + DMX BETA (by request) -->
+**Firmware:** use the **V18** WLED build for your revision. This guide covers V1b, which needs the `NODE-BACKBONE-V1B` build (output 1 on GPIO21). On V18, Config → LED & Hardware → **Board Status** shows input voltage, the 5V rail and fuse status. Downloads and flashing: [Node Backbone README](README.MD). Not sure of your revision? See [board revisions](../REVISIONS.md).
  
 ![Polarity indicators](../../images/Polarity_LEDs.png)
 
@@ -89,8 +92,11 @@ Nothing here needs jumpering — these functions are hardwired to the Waveshare 
 | STEMMA QT SDA | GPIO39 |
 | STEMMA QT SCL | GPIO38 |
  
-## Optional — DMX/RS-485 output
+## Optional — DMX/RS-485 output (BETA / IN TESTING)
  
+<!-- rev 2027-01-01 r1: V18 firmware + DMX BETA (by request) -->
+> **⚠️ DMX is BETA / IN TESTING, by request only.** The standard V18 build has no DMX output. DMX output needs a separate V1b test build that isn't in the public downloads yet: [open an issue](https://github.com/johnvoipguy/WateefyElectronics/issues) to request it.
+
 Node Backbone's DMX is hardwired — just plug your DMX cable into the RJ45-style jack labeled for DMX and set your DMX GPIOs (above) in your firmware. If you're not using DMX, you can ignore this section entirely.
  
 **Reminder:** this jack is DMX only — don't confuse it with the Ethernet/PoE jack (see Safety, above).

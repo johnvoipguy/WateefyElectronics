@@ -25,6 +25,7 @@ A fast and feature-rich implementation of an ESP8266/ESP32 webserver to control 
 |---|---|
 | **📡 AP Bridge Firmware (BETA / IN TESTING)** | AP bridging turns the Backbone's WiFi access point into an extension of its wired LAN, so wireless NODE boards join it and act like plugged-in LAN devices. Flashing and hardware setup: same as Standard below. [Details and setup](../../Firmware/Node%20Backbone%20AP%20Bridge/README.md) |
 | **🔌 Standard Firmware** | Wired Ethernet controller. WiFi is setup/backup only and switches off when Ethernet is connected. Walkthrough below. |
+| **🎛️ DMX Output Firmware (BETA / IN TESTING, by request only)** | V1b boards only. Standard firmware plus DMX-512 output on the board's DMX jack. Not in the public downloads: [open an issue](https://github.com/johnvoipguy/WateefyElectronics/issues) to request it. |
 
 ## 🔌 Waveshare ESP32-S3-ETH Custom Build
 
@@ -34,18 +35,30 @@ This is a custom WLED build for the **Waveshare ESP32-S3-ETH** board with W5500 
 
 **📥 Download Latest Firmware:**
 
-**⚠️ Use v17** — this is the firmware line with full Ethernet protocol support (E1.31, Art-Net, DDP, MQTT over Ethernet). v16 is archived and does not route WLED protocols through Ethernet.
+<!-- rev 2027-01-01 r1: V18 firmware + DMX BETA (by request) -->
+**⚠️ Use V18** — current firmware line. Same Ethernet support as v17 (E1.31, Art-Net, DDP, MQTT over Ethernet), moved onto newer WLED with its new LED driver. v17 still works; v16 is archived and does not route WLED protocols through Ethernet.
 
-- Wrong network behavior or missing Ethernet: verify you flashed the v17 Waveshare target build.
+**Pick the build for your board revision** (see [board revisions](../REVISIONS.md) to identify yours):
+
+| Board | V18 build (release name) | Output 1 |
+|---|---|---|
+| Backbone V1b | `NODE-BACKBONE-V1B` | GPIO21 |
+| Backbone V1a | `WAVESHARE-ESP32S3-ETH-V5` (base Waveshare build) | GPIO0 |
+
+The two builds have different release names, so WLED's OTA check refuses to flash one onto the other. Don't override it unless you're sure of your revision: the wrong build drives output 1 on the wrong pin.
+
+- Wrong network behavior or missing Ethernet: verify you flashed the V18 Waveshare target build for your revision.
 - OTA failures: flash `.full.bin` over UART and retry setup.
  
-Latest v17 builds:
-https://github.com/johnvoipguy/WateefyElectronics/releases (filter for `waveshare-esp32s3-eth-v17`)
+Latest V18 builds:
+https://github.com/johnvoipguy/WateefyElectronics/releases (filter for `waveshare-esp32s3-eth-v18`)
+
+Older v17 builds: same page, filter for `waveshare-esp32s3-eth-v17`
 
 All releases:
 https://github.com/johnvoipguy/WateefyElectronics/releases
 
-**⚡ Flash Commands (v17):**
+**⚡ Flash Commands (V18, same as v17):**
 
 First time or after factory reset (use FULL.bin):
 ```bash
@@ -64,15 +77,16 @@ Replace `/dev/ttyACM0` with your serial port (Windows: `COM3`, `COM4`, etc.)
 Alternatively, use web-based flasher: [ESPConnect](https://thelastoutpostworkshop.github.io/ESPConnect/)
 
 ### Hardware Configuration
-- **Board**: Waveshare ESP32-S3-ETH (ESP32-S3, 16MB Flash, 8MB PSRAM) — v1a hardware
+- **Board**: Waveshare ESP32-S3-ETH (ESP32-S3, 16MB Flash, 8MB PSRAM)
 - **Ethernet**: W5500 SPI Ethernet (pins: MISO=12, MOSI=11, SCLK=13, CS=14, RST=9, INT=10)
-- **LED Outputs**: 8 channels configured (GPIO 0, 1, 2, 3, 15, 18, 16, 17) — hardware-driven via 4 RMT + parallel I2S
-  - **Note for v1b:** Proposed GPIO0→GPIO21 swap pending; when v1b ships, update this list and firmware accordingly
-- **Status LED**: GPIO21 (onboard, not available for pixel output)
+- **LED Outputs (outputs 1-8, in order)**:
+  - **V1b**: GPIO 21, 17, 16, 18, 15, 3, 2, 1. GPIO21 also drives the module's onboard status LED, so it mirrors output 1 data.
+  - **V1a**: GPIO 17, 16, 18, 15, 3, 2, 1, 0. GPIO21 is the onboard status LED only.
+- **Board Status (V18, V1b)**: Config → LED & Hardware → **Board Status** shows input voltage, the 5V rail and all 8 fuses. The LED page shows Good / Blown fuse status under each output. V1a has no monitoring hardware, so the button stays hidden.
 
 ### Network Configuration
 
-**v17 interface behavior:**
+**V18 interface behavior (unchanged from v17):**
 - **Ethernet (W5500)**: Wired 10/100 Mbps, carries E1.31, Art-Net, DDP, MQTT — full protocol support
 - **WiFi**: Backup access carries E1.31, Art-Net, DDP, MQTT, webadmin — full protocol support (active only when Ethernet is disconnected)
 
@@ -87,7 +101,7 @@ Alternatively, use web-based flasher: [ESPConnect](https://thelastoutpostworksho
    - WiFi: Connects to configured SSID (e.g., 192.168.50.230)
    - Both interfaces active simultaneously — use Ethernet for LED streaming
 
-#### Interface Capabilities (v17)
+#### Interface Capabilities (V18 / v17)
 
 **Ethernet Interface** (primary for LED control):
 - ✅ E1.31/sACN, Art-Net, DDP — **full protocol support over wire**
@@ -107,11 +121,11 @@ Alternatively, use web-based flasher: [ESPConnect](https://thelastoutpostworksho
 #### Recommended Usage
 - **Primary control**: Ethernet for xLights, sACN, Art-Net, and MQTT streaming
 - **Configuration**: Web interface via Ethernet IP (primary) or WiFi if needed
-- **Note on this firmware**: Waveshare v17 disables WiFi when Ethernet is connected. Other boards with different firmware keep both interfaces active.
+- **Note on this firmware**: Waveshare V18 / v17 disables WiFi when Ethernet is connected. Other boards with different firmware keep both interfaces active.
 
 ### Technical Notes
 
-v17 uses W5500 as a native Ethernet MAC/PHY interface (lwIP stack on ESP32 cores). This differs from v16's attempted hardware-socket offload, which proved non-functional — no WLED protocols actually reached Ethernet in v16. v17 trades some MCU cycles for correctness: the network stack runs in software, but every protocol that binds to lwIP works over Ethernet automatically.
+V18 and v17 use W5500 as a native Ethernet MAC/PHY interface (lwIP stack on ESP32 cores). This differs from v16's attempted hardware-socket offload, which proved non-functional — no WLED protocols actually reached Ethernet in v16. v17 trades some MCU cycles for correctness: the network stack runs in software, but every protocol that binds to lwIP works over Ethernet automatically.
 
 ### 🔧 Configuration Guide
 
