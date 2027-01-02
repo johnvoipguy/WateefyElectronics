@@ -1,0 +1,38 @@
+# Rev 1 - 2027-01-02 00:30 UTC
+# Runs only in the public repo (WateefyElectronics). Once a day it pulls in
+# main from johnvoipguy/WateefyElectronics and copies any new firmware releases.
+name: Sync public repo
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'WateefyElectronics/WateefyElectronics'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC: johnvoipguy/WateefyElectronics
+      DST: ${{ github.repository }}
+    steps:
+      # Same as pressing "Sync fork"
+      - name: Pull in main
+        run: gh api -X POST "repos/$DST/merge-upstream" -f branch=main
+
+      # Runs even if the sync fails. Oldest first, so the newest ends up as "Latest"
+      - name: Copy new releases
+        if: always()
+        run: |
+          for tag in $(gh release list -R "$SRC" -L 100 --exclude-drafts --json tagName --jq 'reverse | .[].tagName'); do
+            gh release view "$tag" -R "$DST" >/dev/null 2>&1 && continue
+            rm -rf files && mkdir files
+            gh release download "$tag" -R "$SRC" -D files
+            gh release view "$tag" -R "$SRC" --json body --jq .body > notes.md
+            title=$(gh release view "$tag" -R "$SRC" --json name --jq .name)
+            gh release create "$tag" files/* -R "$DST" --title "$title" --notes-file notes.md
+          done
