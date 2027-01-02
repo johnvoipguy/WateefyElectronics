@@ -73,12 +73,13 @@ Until that's confirmed, run Backbone V1a at 12 V.
 | DMX / RS-485 | None | One RJ45 jack, 4 RS-485 pairs all carrying the same output; pins 1/2 receive-capable. EN 46 / TX 45 / RX 42 |
 | Fuse type | Mini blade | Standard blade |
 
-**Firmware** ([wled-custom-builds](https://github.com/johnvoipguy/wled-custom-builds), target `waveshare-esp32s3-eth`):
+<!-- rev 2027-01-01 r1: V18 firmware + DMX BETA (by request) -->
+**Firmware** (V18, [wled-custom-builds](https://github.com/johnvoipguy/wled-custom-builds), target `waveshare-esp32s3-eth`):
 
 | Revision | Build |
 |---|---|
-| V1a | Base build (output 1 on GPIO0) |
-| V1b | `NODE-BACKBONE-V1B` build (output 1 on GPIO21). DMX output: `NODE-BACKBONE-V1B-DMX-STOCK` or `-DMX-BG` (in testing) |
+| V1a | Base Waveshare build, `WAVESHARE-ESP32S3-ETH-V5` (output 1 on GPIO0) |
+| V1b | `NODE-BACKBONE-V1B` build (output 1 on GPIO21). DMX output: `NODE-BACKBONE-V1B-DMX-STOCK` or `-DMX-BG` (BETA / in testing, by request only) |
 
 The V1a and V1b builds have different release names, so WLED's OTA check refuses to flash one onto
 the other. Don't override it unless you're sure of your board revision: the wrong build drives
@@ -118,7 +119,7 @@ Flex has no dedicated firmware build: the GPIO map depends on the DevKit you fit
 | Backbone / Mini / Flex Quick Start guides | V1b |
 | Node Mini Datasheet | V1b |
 | Node Common V1b | V1a and V1b |
-| Backbone README | **Mixed**: V1a pin list, V1 / V1b photos |
+| Backbone README | V1a and V1b (pins and V18 builds for both); V1 / V1b photos |
 | Backbone Datasheet | **Mixed**: says V1a, describes V1b DMX |
 | Flex README | **Mixed**: says V1a, describes V1b DMX |
 

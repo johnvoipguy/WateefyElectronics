@@ -87,7 +87,10 @@ At the **36 V nominal** rating no part on the plane exceeds 60 % of its own limi
 | Channel activity indication | One LED per channel | Data activity on that channel |
 | Fuse-status indication | One LED per channel, fed from the post-fuse node | Lit = that channel's fuse is intact and the bus is live |
 
-### 4b. DMX-512 / RS-485 Output
+### 4b. DMX-512 / RS-485 Output (BETA / IN TESTING)
+
+<!-- rev 2027-01-01 r1: V18 firmware + DMX BETA (by request) -->
+> **DMX is BETA / IN TESTING, by request only.** DMX firmware isn't in the public downloads yet; [open an issue](https://github.com/johnvoipguy/WateefyElectronics/issues) to request it.
 
 | Parameter | Value | Notes |
 |---|---|---|

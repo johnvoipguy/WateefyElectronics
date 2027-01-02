@@ -95,7 +95,10 @@ Flex doesn't use shorting-block jumpers like Mini's J1–J4 — every function i
 | **Required: MCP/ADS needs 3.3V** | Jumper your DevKit's **3.3V/VCC** to the MCP/ADS header's **3.3V** pin — without this, onboard ADS/MCP readings won't work, jumpered GPIOs alone aren't enough |
 | External I²C sensors (skips onboard ADS/MCP) | Jumper wires straight from your DevKit's own male header pins to your sensor |
 
-## Optional — DMX/RS-485 output
+## Optional — DMX/RS-485 output (BETA / IN TESTING)
+
+<!-- rev 2027-01-01 r1: V18 firmware + DMX BETA (by request) -->
+> **⚠️ DMX is BETA / IN TESTING, by request only.** The DMX hardware is on the board, but DMX firmware isn't in the public downloads yet. To try it, [open an issue](https://github.com/johnvoipguy/WateefyElectronics/issues) and ask.
 
 Node Flex includes a DMX output block, labeled **"RDM/TX"** near the RJ45-style jack. If you're not using DMX, you can ignore this section entirely.
 
