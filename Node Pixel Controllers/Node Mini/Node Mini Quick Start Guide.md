@@ -48,6 +48,9 @@ The XIAO ESP32-S3 seats into the two 7-pin sockets in the middle top of the boar
 
 Each of the 8 output channels has its own 3-pole connector (V+ / DATA / GND) near the edge of the board. Connect your pixel strip or fixture's power, data, and ground leads to the channel you want to use. Each channel is individually fused — a fault on one channel won't take down the others.
 
+<!-- rev 2027-01-02 r1: V18 default ports 1-6, ports 5-8 options -->
+With the NODE Mini V18 firmware, a fresh board comes up with **ports 1–6** configured. Ports 7 and 8 are left unconfigured on purpose — see **Ports 5–8: pick your use** below before you add them.
+
 ![Output connector with wires landed](../../images/ouput_terminals.png)
 
 ## Step 4 — Power up and check the indicator LEDs
@@ -94,6 +97,31 @@ Node Mini includes a 4-port DMX output block, labeled near the RJ45-style jacks.
 Node Mini has an onboard ADS1115 (voltage monitor) and MCP23008 (I/O expander) on their own internal I²C bus, broken out to a small header marked **"SCL ADS/MCP"** / **"SDA ADS/MCP"**. This header does double duty — use it to enable ADS/MCP readings (fuse status, Vin, and 5V readings), or to tap in additional I²C sensors, depending on your project.
 
 ![SCL/SDA ADS/MCP header](../../images/node_mini_headers_adc_i2c.png)
+
+## Ports 5–8: pick your use
+
+<!-- rev 2027-01-02 r1: V18 default ports 1-6, ports 5-8 options -->
+The XIAO has only so many pins, so ports 5–8 share GPIOs with the board's add-ons. Each pair is one **or** the other:
+
+| GPIO | Use A | Use B |
+|---|---|---|
+| GPIO5 / GPIO6 | LED ports 5 and 6 (default) | Onboard monitoring: Vin, 5V and fuse status |
+| GPIO7 / GPIO8 | LED ports 7 and 8 | An I²C / STEMMA add-on on the **GPIO7 / GPIO8 / 3.3V** header |
+
+**LED ports 7 and 8:** in WLED, go to **Config → LED & Hardware**, add an output on GPIO7 (port 7) and one on GPIO8 (port 8), then Save.
+
+**Monitoring (GPIO5/6):**
+1. In WLED **Config → LED & Hardware**, delete the outputs on GPIO5 and GPIO6 and Save.
+2. Power off. Place the two jumpers on the **SDA ADS/MCP – I2C/GPIO5** and **I2C/GPIO6 – SCL ADS/MCP** header.
+3. Power up. Vin, 5V and fuse status show on the WLED Info page and under **Config → Board Status**.
+
+While GPIO5/6 are still LED outputs, monitoring stays off. While the jumpers are on, don't connect pixels to ports 5 and 6: the I²C traffic still goes out on those terminals.
+
+**I²C / STEMMA add-on (GPIO7/8):**
+- Leave ports 7 and 8 unconfigured and don't connect pixels to them. The add-on's I²C traffic also goes out on those terminals.
+- The header has GPIO7, GPIO8 and 3.3V but **no GND**. Take ground from the GND pole of an unused output terminal (port 7 or 8).
+- Neither pin is marked SDA or SCL. Wire either way, then set the matching global I²C SDA and SCL pins in WLED **Config → Usermods**.
+- There are no pull-up resistors on GPIO7/8. Most STEMMA/Qwiic boards carry their own.
 
 ## Something not working?
 
