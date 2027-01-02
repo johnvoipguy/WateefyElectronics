@@ -82,6 +82,9 @@ If all three are lit correctly (green Polarity, Fuse OK, 3.3V OK), your board is
 <!-- rev 2027-01-02 r2: STEMMA QT SDA/SCL + port pin order per V1b PCB -->
  
 Nothing here needs jumpering — these functions are hardwired to the Waveshare module. You still need to enter the right GPIO numbers in your firmware (WLED, etc.) to use them.
+
+<!-- rev 2027-01-02 r3: V18 handles the onboard monitor bus; don't put 48/47 in WLED's I2C settings -->
+**On V18, skip the ADC/MCP rows.** The V18 firmware already runs the onboard monitor on GPIO48 / GPIO47, on its own I²C bus. Don't enter 48 / 47 in WLED's global I²C pin settings (Config → Usermods): if you do, the onboard monitoring can switch itself off. WLED's global I²C is for the STEMMA QT port: set it to SDA 38 / SCL 39 when you plug in a sensor. Both can run at the same time.
  
 | Function | GPIO |
 |---|---|
@@ -108,7 +111,7 @@ Node Backbone's DMX is hardwired — just plug your DMX cable into the RJ45-styl
  
 Backbone gives you two ready-to-use I²C access points, both hardwired — no jumpering:
  
-- **Onboard ADS1115 (voltage monitor) + MCP23008 (I/O expander):** already wired to the module at the GPIOs listed above — fuse status, Vin, and 5V readings are available as soon as your firmware is configured for them.
+- **Onboard ADS1115 (voltage monitor) + MCP23008 (I/O expander):** already wired to the module at the GPIOs listed above — on V18, fuse status, Vin, and 5V readings show up under Config → LED & Hardware → **Board Status** with nothing to set up.
 - **STEMMA QT / Qwiic connector:** a plug-and-play 4-pin port (pin 1 GND, pin 2 3.3V, pin 3 SDA on GPIO38, pin 4 SCL on GPIO39) for external I²C sensors — no soldering, no jumper wires, just plug in a STEMMA QT cable.
 ![STEMMA QT/Qwiic connector](images/backbone_stemma_image1.png)
  
