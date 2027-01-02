@@ -71,12 +71,16 @@ If all three are lit correctly (green Polarity, Fuse OK, 5V OK), your board is a
 
 ## Jumper Reference (J1–J4)
 
-| Jumper | Function |
-|---|---|
-| J1 | Enables SN74AHCT245N level shifter |
-| J2 | Enables Fuse Status |
-| J3 | Enables ADC voltage monitoring |
-| J4 | Enables DMX TX |
+<!-- rev 2027-01-02 r2: jumper table matched to the V1b board -->
+| Jumper (silkscreen) | Where | Jumper ON | Jumper OFF |
+|---|---|---|---|
+| **J1** | Next to **"<-EN HCT245"** | Use with a **245-type** level shifter (sets it to drive the outputs) | Use with a **541-type** level shifter. **A jumper here with a 541 turns all 8 outputs off.** |
+| **J3** | **SDA ADS/MCP – I2C/GPIO5** | Monitoring, fit together with J2 (GPIO5 is then no longer LED port 5) | GPIO5 = LED port 5 |
+| **J2** | **I2C/GPIO6 – SCL ADS/MCP** | Monitoring, fit together with J3 (GPIO6 is then no longer LED port 6) | GPIO6 = LED port 6 |
+| **J4** | **EN / DMX TX** | DMX transmit: all 4 DMX ports always transmit | Leave off for RDM / DMX receive |
+
+- **J2 and J3 always go together.** Vin, 5V and fuse status all come from one I²C bus, so one jumper without the other does nothing. See **Ports 5–8: pick your use** below.
+- The **EN / RX** pins next to the DMX jack (marked **"RDM DMX"**) are **not a jumper**. They're for wires to GPIOs (see the DMX section). A jumper cap there ties EN to RX, so don't fit one.
 
 ## Optional — DMX/RS-485 output (BETA / IN TESTING)
 
@@ -88,7 +92,7 @@ Node Mini includes a 4-port DMX output block, labeled near the RJ45-style jacks.
 - Only **port 1** supports DMX receive (RX) — the other three ports are transmit-only.
 - Look for the silkscreen markings **"RDM DMX"**, **"EN / DMX TX"**, and **"RX"** near the DMX jacks to identify the ports.
 - **For DMX (TX):** place the jumper on **J4**.
-- **For RDM:** leave **J4** unjumpered — instead, connect jumper wires from **GPIO7** and **GPIO8** to either **EN** or **RX**, depending on your WLED configuration.
+- **For RDM:** leave **J4** unjumpered. Instead, run one wire from the **EN** pin and one from the **RX** pin to **GPIO7** and **GPIO8** on the GPIO7 / GPIO8 / 3.3V header (either way round), then set the same EN and RX pins in WLED. DMX TX is always GPIO9. This uses GPIO7/8, so LED ports 7 and 8 aren't available.
 
 ![DMX jack block](../../images/node_mini_dmx.png)
 
@@ -112,7 +116,7 @@ The XIAO has only so many pins, so ports 5–8 share GPIOs with the board's add-
 
 **Monitoring (GPIO5/6):**
 1. In WLED **Config → LED & Hardware**, delete the outputs on GPIO5 and GPIO6 and Save.
-2. Power off. Place the two jumpers on the **SDA ADS/MCP – I2C/GPIO5** and **I2C/GPIO6 – SCL ADS/MCP** header.
+2. Power off. Fit jumpers **J3** (**SDA ADS/MCP – I2C/GPIO5**) and **J2** (**I2C/GPIO6 – SCL ADS/MCP**).
 3. Power up. Vin, 5V and fuse status show on the WLED Info page and under **Config → Board Status**.
 
 While GPIO5/6 are still LED outputs, monitoring stays off. While the jumpers are on, don't connect pixels to ports 5 and 6: the I²C traffic still goes out on those terminals.
